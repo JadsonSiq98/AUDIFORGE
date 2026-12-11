@@ -1,8 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#d88af6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Audiforge">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
     <title>Audiforge - PDF to MusicXML Converter</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
@@ -10,6 +17,11 @@
     <div class="container">
         <h1 class="brand">Audiforge</h1>
         <p class="subtitle">PDF to MusicXML Conversion Platform</p>
+        <button id="install-app" class="install-btn hidden" type="button">Instalar aplicativo</button>
+        <div id="ios-install" class="ios-install hidden" role="dialog" aria-label="Instrucoes de instalacao">
+            No iPhone: toque em <strong>Compartilhar</strong> e depois em <strong>Adicionar a Tela de Inicio</strong>.
+            <button id="close-ios-install" type="button" aria-label="Fechar">x</button>
+        </div>
         <div class="upload-container">
             <div class="upload-box" id="drop-zone">
                 <div class="upload-content">

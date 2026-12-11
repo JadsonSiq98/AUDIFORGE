@@ -25,6 +25,39 @@ body {
   text-align: center;
 }
 
+.install-btn {
+  margin: -1rem auto 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.65rem 1.1rem;
+  background: white;
+  color: #9b55bd;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+
+.ios-install {
+  position: relative;
+  margin: -1rem auto 1.25rem;
+  padding: 0.75rem 2.5rem 0.75rem 1rem;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.95);
+  color: #7d4a95;
+  font-size: 0.92rem;
+}
+
+.ios-install button {
+  position: absolute;
+  right: 0.55rem;
+  top: 0.45rem;
+  border: 0;
+  background: transparent;
+  color: #7d4a95;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
 .brand {
   color: white;
   font-size: 2.5rem;
