@@ -1,4 +1,43 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const installButton = document.getElementById('install-app');
+    const iosInstall = document.getElementById('ios-install');
+    let deferredInstallPrompt = null;
+
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('/sw.js');
+        });
+    }
+
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
+        window.navigator.standalone === true;
+
+    window.addEventListener('beforeinstallprompt', (event) => {
+        event.preventDefault();
+        deferredInstallPrompt = event;
+        if (!isStandalone) installButton.classList.remove('hidden');
+    });
+
+    installButton.addEventListener('click', async () => {
+        if (deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+            await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+            installButton.classList.add('hidden');
+        } else if (isIOS) {
+            iosInstall.classList.remove('hidden');
+        }
+    });
+
+    document.getElementById('close-ios-install').addEventListener('click', () => {
+        iosInstall.classList.add('hidden');
+    });
+
+    if (isIOS && !isStandalone) {
+        installButton.classList.remove('hidden');
+    }
+
     const dropZone = document.getElementById('drop-zone');
     const fileInput = document.getElementById('file-input');
     const processingDiv = document.getElementById('processing');

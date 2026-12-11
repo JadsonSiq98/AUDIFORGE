@@ -44,6 +44,30 @@ A **Go-based web service** that leverages **Audiveris** for converting PDF sheet
    ```   
 ---
 
+## Instalar no PC e no iPhone
+
+Audiforge pode ser instalado como aplicativo usando um navegador compatível.
+
+### PC (Windows, macOS ou Linux)
+
+1. Execute o servidor por Docker ou localmente.
+2. Acesse `http://localhost:8080` no Chrome ou Edge.
+3. Clique em **Instalar aplicativo** no topo da página.
+4. Caso o botão não apareça, abra o menu do navegador e escolha **Instalar Audiforge**.
+
+O aplicativo instalado permanece conectado ao mesmo servidor Audiforge.
+
+### iPhone
+
+1. Acesse a URL publicada do servidor no Safari.
+2. Toque no ícone **Compartilhar**.
+3. Escolha **Adicionar a Tela de Inicio**.
+4. Confirme o nome **Audiforge**.
+
+Para instalar no iPhone, a página deve ser publicada por **HTTPS**. Ambientes locais com endereço HTTP são adequados para testes no PC, mas não oferecem suporte completo ao PWA no iPhone.
+
+---
+
 ## Local Development Setup
 
 ### Requirements
